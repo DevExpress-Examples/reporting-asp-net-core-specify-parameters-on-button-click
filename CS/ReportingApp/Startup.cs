@@ -15,7 +15,7 @@ using ReportingApp.Services;
 
 namespace ReportingApp {
     public class Startup {
-        public Startup(IConfiguration configuration, IWebHostEnvironment hostingEnvironment) {
+        public Startup(IConfiguration configuration) {
             Configuration = configuration;
         }
 
@@ -39,16 +39,11 @@ namespace ReportingApp {
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory) {
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
             var contentDirectoryAllowRule = DirectoryAccessRule.Allow(new DirectoryInfo(Path.Combine(env.ContentRootPath, "..", "Content")).FullName);
             AccessSettings.ReportingSpecificResources.SetRules(contentDirectoryAllowRule, UrlAccessRule.Deny());
-            var reportingLogger = loggerFactory.CreateLogger("DXReporting");
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((exception, message) => {
-                var logMessage = $"[{DateTime.Now}]: Exception occurred. Message: '{message}'. Exception Details:\r\n{exception}";
-                reportingLogger.LogError(logMessage);
-            });
+            
             app.UseDevExpressControls();
-            System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             if(env.IsDevelopment()) {
                 app.UseDeveloperExceptionPage();
             } else {

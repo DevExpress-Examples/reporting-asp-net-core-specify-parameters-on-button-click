@@ -35,12 +35,12 @@
     <EmbeddedResource Include="PredefinedReports\XtraReport1.repx" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.15" />
     <PackageReference Include="System.Data.SQLite" Version="2.0.3" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="26.1.*-*" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="26.2.3" />
     <PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />
     <PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="2.1.76" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="PredefinedReports\XtraReport1.cs">
